@@ -222,7 +222,7 @@ WITH last_line AS (          -- last line of each claim
     ) = 1
 ),
 
-derived_claim_eob AS (       -- pick the best available code(s), in priority order
+derived_claim_eob AS (    
     SELECT
         c.claim_id,
         CASE
@@ -244,14 +244,14 @@ derived_claim_eob AS (       -- pick the best available code(s), in priority ord
         ON c.claim_id = l.claim_id
 ),
 
-eob_codes AS (               -- one row per code, so the join below is an exact match
+eob_codes AS (              
     SELECT d.claim_id, TRIM(s.value) AS eob_code
     FROM derived_claim_eob AS d,
          LATERAL SPLIT_TO_TABLE(d.derived_eob_codes, &#x27; &#x27;) AS s
     WHERE TRIM(s.value) &lt;&gt; &#x27;&#x27;
 ),
 
-fee_match AS (               -- assumes eob_code is unique in the fee schedule
+fee_match AS (
     SELECT
         ec.claim_id,
         f.eob_code,
@@ -275,10 +275,10 @@ SELECT
     c.paid_date,
     c.final_allowed_amount,
     c.final_paid_amount,
-    r.base_claim_id,         -- add the other review-file columns you need
-    fm.eob_code              AS matched_eob_code,
+    r.base_claim_id,         
+    fm.eob_code AS matched_eob_code,
     fm.fee_classification,
-    fm.vendor_name           AS matched_vendor,
+    fm.vendor_name  AS matched_vendor,
     fm.flat_fee,
     fm.fee_percentage,
     IFF(fm.eob_code IS NULL,
