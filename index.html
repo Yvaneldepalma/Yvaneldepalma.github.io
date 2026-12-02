@@ -36,15 +36,6 @@ header.hero{padding:4.5rem 0 3rem}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn:hover{border-color:var(--accent)}
 
-.flow{margin:2.5rem 0 0;padding:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.flow svg{display:block;width:100%;height:auto}
-.flow text{font-family:var(--head);font-size:15px;fill:var(--ink)}
-.flow .sub{font-size:12px;fill:var(--muted)}
-.flow .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
-.flow .last{fill:var(--accent);stroke:var(--accent)}
-.flow .last-t{fill:var(--accent-ink)}
-.flow .edge{stroke:var(--accent);stroke-width:2;fill:none}
-.flow .head{fill:var(--accent)}
 
 section{padding:2.75rem 0;border-top:1px solid var(--line)}
 .stack{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.75rem 0 1.25rem;list-style:none;font-family:var(--head);font-size:.85rem}
@@ -68,9 +59,14 @@ dl.facts ul{margin:0;padding-left:1.1rem}
 .sample summary{cursor:pointer;padding:.7rem 1rem;font-family:var(--head);font-weight:500}
 .sample pre{margin:0;padding:1rem;overflow-x:auto;border-top:1px solid var(--line);font:.82rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
 .sample .note{padding:0 1rem;margin:.75rem 0}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem}
-.skills h3{font-size:1.05rem}
+#skills{padding:0 0 3rem;border-top:0}
+.skills-panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:clamp(1.25rem,4vw,2rem)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.skills > div{border-top:1px solid var(--line);padding-top:.8rem}
+.skills h3{color:var(--accent);font-size:1.05rem;margin-bottom:.45rem}
 .skills p{color:var(--muted);margin:0}
+@media (max-width:54rem){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:30rem){.skills{grid-template-columns:1fr}}
 footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
 header.hero{
@@ -91,10 +87,8 @@ header.hero{
 .btn.primary:hover{background:#f1d8a9}
 .portrait{margin:0;border:1px solid var(--accent);padding:.45rem}
 .portrait img{display:block;width:100%;height:auto}
-.flow,.project,.project img,.sample{border-radius:4px}
 .project.code{border-left-width:2px}
 .kind{font-size:.82rem;letter-spacing:.045em}
-.flow .last-t,.flow .sub.last-t{fill:var(--accent-ink)}
 @media (max-width:44rem){
   .hero-layout:has(.portrait){grid-template-columns:1fr}
   .portrait{max-width:22rem}
@@ -125,25 +119,36 @@ header.hero{
   </figure>
   </div>
 
-  <div class="flow" role="img" aria-label="Pipeline: source files, staging, warehouse, dashboard">
-    <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg">
-      <rect class="node" x="10" y="30" width="150" height="60" rx="8"/>
-      <text x="85" y="58" text-anchor="middle">Source files</text><text class="sub" x="85" y="77" text-anchor="middle">Five9, Salesforce</text>
-      <rect class="node" x="215" y="30" width="150" height="60" rx="8"/>
-      <text x="290" y="58" text-anchor="middle">Staging</text><text class="sub" x="290" y="77" text-anchor="middle">Batch loads</text>
-      <rect class="node" x="420" y="30" width="150" height="60" rx="8"/>
-      <text x="495" y="58" text-anchor="middle">Warehouse</text><text class="sub" x="495" y="77" text-anchor="middle">Snowflake</text>
-      <rect class="node last" x="625" y="30" width="125" height="60" rx="8"/>
-      <text class="last-t" x="687" y="58" text-anchor="middle">Dashboard</text><text class="sub last-t" x="687" y="77" text-anchor="middle">Power BI</text>
-      <path class="edge" d="M160 60H205"/><path class="head" d="M205 54l10 6-10 6z"/>
-      <path class="edge" d="M365 60H410"/><path class="head" d="M410 54l10 6-10 6z"/>
-      <path class="edge" d="M570 60H615"/><path class="head" d="M615 54l10 6-10 6z"/>
-    </svg>
-  </div>
 </div>
 </header>
 
 <main>
+<section id="skills">
+<div class="wrap">
+<div class="skills-panel">
+  <h2>What I work with</h2>
+  <div class="skills">
+<div>
+  <h3>Data platforms</h3>
+  <p>Snowflake, Databricks, PostgreSQL, Amazon Redshift</p>
+</div>
+<div>
+  <h3>Data engineering</h3>
+  <p>SQL, Python, Apache Spark, Apache Airflow, n8n</p>
+</div>
+<div>
+  <h3>Analytics and BI</h3>
+  <p>Power BI, DAX, data modeling, dashboard development, requirements gathering</p>
+</div>
+<div>
+  <h3>Development and learning</h3>
+  <p>Visual Studio Code. Preparing for the Databricks Certified Data Engineer Associate exam.</p>
+</div>
+  </div>
+</div>
+</div>
+</section>
+
 <section id="projects">
 <div class="wrap">
   <h2>Projects</h2>
@@ -207,7 +212,7 @@ header.hero{
       <summary>Sample query (generalized)</summary>
       <pre><code>-- Generalized sample. Names are placeholders; logic is the same.
 
-WITH last_line AS (       
+WITH last_line AS (          -- last line of each claim
     SELECT claim_id, eob_code, disallowance_code
     FROM portfolio_demo.claims.claim_lines
     QUALIFY ROW_NUMBER() OVER (
@@ -216,7 +221,7 @@ WITH last_line AS (
     ) = 1
 ),
 
-derived_claim_eob AS (     
+derived_claim_eob AS (       -- pick the best available code(s), in priority order
     SELECT
         c.claim_id,
         CASE
@@ -238,14 +243,14 @@ derived_claim_eob AS (
         ON c.claim_id = l.claim_id
 ),
 
-eob_codes AS (              
+eob_codes AS (               -- one row per code, so the join below is an exact match
     SELECT d.claim_id, TRIM(s.value) AS eob_code
     FROM derived_claim_eob AS d,
          LATERAL SPLIT_TO_TABLE(d.derived_eob_codes, &#x27; &#x27;) AS s
     WHERE TRIM(s.value) &lt;&gt; &#x27;&#x27;
 ),
 
-fee_match AS (             
+fee_match AS (               -- assumes eob_code is unique in the fee schedule
     SELECT
         ec.claim_id,
         f.eob_code,
@@ -269,7 +274,7 @@ SELECT
     c.paid_date,
     c.final_allowed_amount,
     c.final_paid_amount,
-    r.base_claim_id,        
+    r.base_claim_id,         -- add the other review-file columns you need
     fm.eob_code              AS matched_eob_code,
     fm.fee_classification,
     fm.vendor_name           AS matched_vendor,
@@ -309,17 +314,6 @@ LEFT JOIN fee_match AS fm
 </div>
 </section>
 
-<section id="skills">
-<div class="wrap">
-  <h2>What I work with</h2>
-  <div class="skills">
-    <div><h3>Warehousing</h3><p>Snowflake, Databricks, SQL</p></div>
-    <div><h3>Pipelines and automation</h3><p>Spark, Airflow, Python, n8n</p></div>
-    <div><h3>Analytics and BI</h3><p>Power BI, requirements gathering, reporting</p></div>
-    <div><h3>Learning now</h3><p>Databricks Certified Data Engineer Associate (in progress)</p></div>
-  </div>
-</div>
-</section>
 </main>
 
 <footer>
