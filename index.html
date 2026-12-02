@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan | Data engineering portfolio</title>
+<meta name="description" content="Senior business analyst building data pipelines in Snowflake, Databricks and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ EDIT HERE: colors ============ */
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#14202B; --muted:#52606D;
+  --line:#CBD2D9; --accent:#0E7C86; --accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1720; --surface:#17222D; --ink:#E6ECF1; --muted:#9AA8B5;
+    --line:#2A3846; --accent:#4FC3CE; --accent-ink:#0F1720; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:1.75rem;font-weight:700;margin-bottom:1.25rem;letter-spacing:-.01em}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.35rem}
+p{margin:0 0 1rem;max-width:68ch}
+
+header.hero{padding:4.5rem 0 3rem}
+.lead{font-size:1.2rem;color:var(--muted);margin-top:1.25rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;font-family:var(--head)}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{border-color:var(--accent)}
+
+/* the one memorable thing: the pipeline strip */
+.flow{margin:2.5rem 0 0;padding:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.flow svg{display:block;width:100%;height:auto}
+.flow text{font-family:var(--head);font-size:15px;fill:var(--ink)}
+.flow .sub{font-size:12px;fill:var(--muted)}
+.flow .node{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.flow .last{fill:var(--accent);stroke:var(--accent)}
+.flow .last-t{fill:var(--accent-ink)}
+.flow .edge{stroke:var(--accent);stroke-width:2;fill:none}
+.flow .head{fill:var(--accent)}
+
+section{padding:2.75rem 0;border-top:1px solid var(--line)}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.75rem 0 1.25rem;list-style:none;font-family:var(--head);font-size:.85rem}
+.stack li{padding:.2rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+
+.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.75rem;margin-bottom:1.5rem}
+.project.code{border-left:5px solid var(--accent)}
+.kind{font-family:var(--head);font-size:.9rem;color:var(--accent);font-weight:500;margin-bottom:.25rem}
+.project img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:1rem 0}
+dl.facts{margin:1.25rem 0 0;display:grid;grid-template-columns:9rem 1fr;gap:.9rem 1.25rem}
+dl.facts dt{font-family:var(--head);font-weight:700;font-size:.95rem}
+dl.facts dd{margin:0}
+dl.facts ul{margin:0;padding-left:1.1rem}
+@media (max-width:40rem){dl.facts{grid-template-columns:1fr;gap:.2rem}dl.facts dd{margin-bottom:.8rem}}
+.note{font-style:italic;color:var(--muted);font-size:.95rem}
+
+.project figure{margin:1.25rem 0 0}
+.project figure img{margin:0 0 .5rem}
+.project figcaption{font-size:.92rem;color:var(--muted);max-width:68ch}
+.sample{margin-top:1.25rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sample summary{cursor:pointer;padding:.7rem 1rem;font-family:var(--head);font-weight:500}
+.sample pre{margin:0;padding:1rem;overflow-x:auto;border-top:1px solid var(--line);font:.82rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.sample .note{padding:0 1rem;margin:.75rem 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.25rem}
+.skills h3{font-size:1.05rem}
+.skills p{color:var(--muted);margin:0}
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+  <h1>Business analyst building data pipelines</h1>
+  <!-- EDIT: 2 sentences about you. Keep it factual. -->
+  <p class="lead">I’m Ivan, a senior business analyst in healthcare in Puerto Rico. I do hands-on Snowflake migrations and Python automation, and I’m moving into data engineering.</p>
+  <div class="links">
+    <!-- EDIT: replace the hrefs -->
+    <a class="btn primary" href="resume.pdf">Download resume</a>
+    <a class="btn" href="https://github.com/Yvaneldepalma">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/yvanel-marin-8b1b461ba">LinkedIn</a>
+    <a class="btn" href="mailto:yvanel1998@gmail.com">Email</a>
+  </div>
+
+  <div class="flow" role="img" aria-label="Pipeline: source files, staging, warehouse, dashboard">
+    <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg">
+      <rect class="node" x="10" y="30" width="150" height="60" rx="8"/>
+      <text x="85" y="58" text-anchor="middle">Source files</text><text class="sub" x="85" y="77" text-anchor="middle">Five9, Salesforce</text>
+      <rect class="node" x="215" y="30" width="150" height="60" rx="8"/>
+      <text x="290" y="58" text-anchor="middle">Staging</text><text class="sub" x="290" y="77" text-anchor="middle">Batch loads</text>
+      <rect class="node" x="420" y="30" width="150" height="60" rx="8"/>
+      <text x="495" y="58" text-anchor="middle">Warehouse</text><text class="sub" x="495" y="77" text-anchor="middle">Snowflake</text>
+      <rect class="node last" x="625" y="30" width="125" height="60" rx="8"/>
+      <text class="last-t" x="687" y="58" text-anchor="middle">Dashboard</text><text class="sub last-t" x="687" y="77" text-anchor="middle">Power BI</text>
+      <path class="edge" d="M160 60H205"/><path class="head" d="M205 54l10 6-10 6z"/>
+      <path class="edge" d="M365 60H410"/><path class="head" d="M410 54l10 6-10 6z"/>
+      <path class="edge" d="M570 60H615"/><path class="head" d="M615 54l10 6-10 6z"/>
+    </svg>
+  </div>
+</div>
+</header>
+
+<main>
+<section id="projects">
+<div class="wrap">
+  <h2>Projects</h2>
+
+  <!-- ===== RENEWALS CASE STUDY (no code) ===== -->
+  <article class="project code">
+    <p class="kind">Case study, startup</p>
+    <h3>Renewals analytics and auto-pay automation</h3>
+    <p>Used renewal data in PostgreSQL to find why customers weren’t renewing, then worked with engineering on an auto-pay renewal flow that more than doubled retention.</p>
+    <ul class="stack"><li>PostgreSQL</li><li>SQL</li></ul>
+    <img src="images/renewals-arch.png" alt="Flow from renewal data in PostgreSQL, through churn and retention analysis, to the finding of 30% retention, auto-pay renewals built with engineering, and 70% retention adding about $200K per month" loading="lazy">
+    <dl class="facts">
+      <dt>Problem</dt><dd>Retention on renewals was only 30%. Customers renewed manually through email, and many of those emails got lost, so some customers never had the chance to pay.</dd>
+      <dt>Approach</dt><dd>Analyzed the renewal data in PostgreSQL to calculate the churn rate and the revenue renewals brought in. Spotted the retention gap, took it to the COO, and worked with the engineering team to build auto-pay for renewals.</dd>
+      <dt>Outcome</dt><dd>Retention went from 30% to 70%, adding about $200K per month in renewal revenue.</dd>
+    </dl>
+    <p class="note">Details are generalized to protect confidential data. Code isn’t public.</p>
+  </article>
+
+  <!-- ===== PROJECT 2: CASE STUDY (no code) ===== -->
+  <article class="project">
+    <p class="kind">Case study, startup call center</p>
+    <h3>Call center performance dashboard</h3>
+    <p>Built the reporting for a brand-new call center: daily Five9 exports loaded into Snowflake and delivered as Power BI reports for the department manager and the COO.</p>
+    <ul class="stack"><li>Five9</li><li>Snowflake</li><li>Power BI</li></ul>
+    <img src="images/callcenter-arch.png" alt="Pipeline from Five9 export files through Snowflake ingestion, silver and gold views, to Power BI call center reports" loading="lazy">
+    <dl class="facts">
+      <dt>Problem</dt><dd>The company was starting a call center and had no way to see how the department or individual agents were performing.</dd>
+      <dt>Approach</dt><dd>Daily Five9 files are extracted and loaded into Snowflake in batch runs. Silver views clean the data and gold views shape it for reporting. A Power BI dataflow sits on top, with one view for the department and one for individual agents.</dd>
+      <dt>Metrics</dt><dd>Abandonment rate, call duration, call closure, handle time, and related service KPIs.</dd>
+      <dt>Outcome</dt><dd>The call center manager and COO can now see how the department and each agent are doing, from abandonment rate to handle time. Those numbers go into agent bonuses and the KPIs reviewed at the quarterly all-hands.</dd>
+    </dl>
+    <p class="note">Details are generalized to protect confidential data. Code isn’t public.</p>
+  </article>
+
+  <!-- ===== PROJECT 3: CASE STUDY (no code) ===== -->
+  <article class="project">
+    <p class="kind">Case study, startup sales team</p>
+    <h3>Sales performance dashboard</h3>
+    <p>Gave a new sales department visibility by reusing the call center dataflow and joining Five9 activity to Salesforce lead tickets by agent ID.</p>
+    <ul class="stack"><li>Five9</li><li>Salesforce</li><li>Snowflake</li><li>Power BI</li></ul>
+    <img src="images/sales-arch.png" alt="Pipeline from Five9 call activity and Salesforce lead tickets through a sales reporting model to a Power BI sales dashboard for the Sales Director and COO" loading="lazy">
+    <dl class="facts">
+      <dt>Problem</dt><dd>The sales department had just been created and leadership had no visibility into agent or team results.</dd>
+      <dt>Approach</dt><dd>Reused the existing Snowflake dataflow from the call center instead of building a second pipeline. Sales activity is identified by agent ID and combined with Salesforce lead tickets in a sales reporting model that feeds Power BI.</dd>
+      <dt>Metrics</dt><dd>Lead conversion, revenue, conversion rate, retention rate, and churn rate, by agent and by department.</dd>
+      <dt>Outcome</dt><dd>The sales department and its agents are now tracked on performance. The results feed agent bonuses, the KPIs presented at quarterly all-hands meetings, and the COO’s view of the department.</dd>
+    </dl>
+    <p class="note">Details are generalized to protect confidential data. Code isn’t public.</p>
+  </article>
+
+  <!-- ===== PROJECT 4: CASE STUDY (no code) ===== -->
+  <article class="project">
+    <p class="kind">Case study from my day job</p>
+    <h3>Multi-vendor data pipeline and savings dashboard</h3>
+    <p>Combined the files received from multiple vendors in Snowflake, enriched them from an internal source table, and added savings data to produce one gold table behind a Power BI report.</p>
+    <ul class="stack"><li>Snowflake</li><li>SQL Server</li><li>SQL</li><li>Power BI</li></ul>
+    <img src="images/vendor-arch.png" alt="Pipeline from vendor files through Snowflake, joined with a source table and a savings query from SQL Server, into a gold table and Power BI report" loading="lazy">
+    <dl class="facts">
+      <dt>Problem</dt><dd>The data setup I inherited was inefficient, had no documentation, and wasn’t meeting the client’s requirements.</dd>
+      <dt>Approach</dt><dd>Vendor files are compiled into Snowflake and joined to an internal source table for the extra fields each record needs. A savings query built in SQL Server Management Studio was recreated in Snowflake and joined into the main query. The final gold table connects directly to Power BI.</dd>
+      <dt>Outcome</dt><dd>The infrastructure was optimized and now meets the client’s requirements, and the load on the workspace dropped.</dd>
+    </dl>
+    <details class="sample">
+      <summary>Sample query (generalized)</summary>
+      <pre><code>-- Generalized sample. Names are placeholders; logic is the same.
+
+WITH last_line AS (          -- last line of each claim
+    SELECT claim_id, eob_code, disallowance_code
+    FROM portfolio_demo.claims.claim_lines
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY claim_id
+        ORDER BY line_sequence DESC
+    ) = 1
+),
+
+derived_claim_eob AS (       -- pick the best available code(s), in priority order
+    SELECT
+        c.claim_id,
+        CASE
+            WHEN COALESCE(TRIM(c.line_eob_codes), &#x27;&#x27;) &lt;&gt; &#x27;&#x27;
+              OR COALESCE(TRIM(c.header_eob_code), &#x27;&#x27;) &lt;&gt; &#x27;&#x27;
+                THEN COALESCE(c.line_eob_codes, &#x27;&#x27;) || &#x27; &#x27;
+                  || COALESCE(c.header_eob_code, &#x27;&#x27;)
+            WHEN UPPER(c.claim_category) IN (&#x27;OUTPATIENT&#x27;, &#x27;SPECIALTY&#x27;)
+             AND COALESCE(TRIM(l.eob_code), &#x27;&#x27;) &lt;&gt; &#x27;&#x27;
+                THEN l.eob_code
+            WHEN UPPER(c.claim_category) IN (&#x27;OUTPATIENT&#x27;, &#x27;SPECIALTY&#x27;)
+             AND COALESCE(TRIM(l.disallowance_code), &#x27;&#x27;) &lt;&gt; &#x27;&#x27;
+                THEN l.disallowance_code
+            WHEN UPPER(c.claim_category) = &#x27;SPECIALTY&#x27;
+                THEN &#x27;SPECIALTY&#x27;
+        END AS derived_eob_codes
+    FROM portfolio_demo.claims.claim_history AS c
+    LEFT JOIN last_line AS l
+        ON c.claim_id = l.claim_id
+),
+
+eob_codes AS (               -- one row per code, so the join below is an exact match
+    SELECT d.claim_id, TRIM(s.value) AS eob_code
+    FROM derived_claim_eob AS d,
+         LATERAL SPLIT_TO_TABLE(d.derived_eob_codes, &#x27; &#x27;) AS s
+    WHERE TRIM(s.value) &lt;&gt; &#x27;&#x27;
+),
+
+fee_match AS (               -- assumes eob_code is unique in the fee schedule
+    SELECT
+        ec.claim_id,
+        f.eob_code,
+        f.fee_classification,
+        f.vendor_name,
+        f.flat_fee,
+        f.fee_percentage
+    FROM eob_codes AS ec
+    INNER JOIN portfolio_demo.reference.vendor_fee_schedule AS f
+        ON ec.eob_code = f.eob_code
+)
+
+SELECT
+    c.claim_id,
+    c.claim_category,
+    c.adjusted_from_claim_id,
+    c.adjusted_to_claim_id,
+    c.plan_group_name,
+    c.market,
+    c.plan_group_type,
+    c.paid_date,
+    c.final_allowed_amount,
+    c.final_paid_amount,
+    r.base_claim_id,         -- add the other review-file columns you need
+    fm.eob_code              AS matched_eob_code,
+    fm.fee_classification,
+    fm.vendor_name           AS matched_vendor,
+    fm.flat_fee,
+    fm.fee_percentage,
+    IFF(fm.eob_code IS NULL,
+        &#x27;No fee schedule match&#x27;,
+        &#x27;Fee schedule match&#x27;) AS fee_match_status
+FROM portfolio_demo.claims.claim_history AS c
+INNER JOIN portfolio_demo.reference.claim_review_file AS r
+    ON c.base_claim_id = r.base_claim_id
+LEFT JOIN fee_match AS fm
+    ON c.claim_id = fm.claim_id;
+</code></pre>
+      <p class="note">Table and column names are placeholders. Codes are matched one at a time with an exact join instead of a substring search.</p>
+    </details>
+    <p class="note">Details are generalized to protect confidential data. Code isn’t public.</p>
+  </article>
+
+  <!-- ===== PROJECT 4: CASE STUDY (no code) ===== -->
+  <article class="project">
+    <p class="kind">Case study from my day job, in progress</p>
+    <h3>Consolidating Power BI sources into Snowflake</h3>
+    <p>Moving 240 Power BI dataflows into a unified model in Snowflake, so reports read from one place instead of many.</p>
+    <ul class="stack"><li>Snowflake</li><li>Power BI</li><li>SQL</li></ul>
+    <img src="images/migration-arch.png" alt="Before: multiple data sources feed Power BI dataflows and reports. After: multiple sources land in Snowflake as a single source, which feeds Power BI and its reports" loading="lazy">
+    <figure>
+      <img src="images/migration-lineage-before.png" alt="Power BI lineage view showing SharePoint and SQL Server sources feeding many dataflows, semantic models, and reports" loading="lazy">
+      <figcaption>Part of the workspace lineage before the migration: sources, dataflows, semantic models, and reports tangled together. Only a small slice is shown.</figcaption>
+    </figure>
+    <dl class="facts">
+      <dt>Problem</dt><dd>The team had 240 Power BI dataflows connected directly to many different sources, and the production workspace was close to its capacity limit.</dd>
+      <dt>Approach</dt><dd>Moving the data from those sources into a unified model in Snowflake, which becomes the single source, with Power BI reading from it. That reduces the load on the workspace and makes report changes cleaner to manage.</dd>
+      <dt>Outcome</dt><dd>Still in progress. As each dataflow moves over, workspace capacity improves, the environment gets cleaner, and reports run faster.</dd>
+    </dl>
+    <p class="note">Details are generalized to protect confidential data. Code isn’t public.</p>
+  </article>
+</div>
+</section>
+
+<section id="skills">
+<div class="wrap">
+  <h2>What I work with</h2>
+  <!-- EDIT: keep to things you can talk about in an interview -->
+  <div class="skills">
+    <div><h3>Warehousing</h3><p>Snowflake, Databricks, SQL</p></div>
+    <div><h3>Pipelines and automation</h3><p>Spark, Airflow, Python, n8n</p></div>
+    <div><h3>Analytics and BI</h3><p>Power BI, requirements gathering, reporting</p></div>
+    <div><h3>Learning now</h3><p>Databricks Certified Data Engineer Associate (in progress)</p></div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+  <p>Based in Puerto Rico. <a href="mailto:yvanel1998@gmail.com">Get in touch</a> or <a href="resume.pdf">read my resume</a>.</p>
+</div>
+</footer>
+
+</body>
+</html>
