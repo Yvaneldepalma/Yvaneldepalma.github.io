@@ -90,20 +90,31 @@ header.hero{
 .project.code{border-left-width:2px}
 .kind{font-size:.82rem;letter-spacing:.045em}
 @media (max-width:44rem){
-  .hero-layout:has(.portrait){grid-template-columns:4.75rem minmax(0,1fr);gap:1rem}
+  .hero-layout:has(.portrait){grid-template-columns:minmax(0,1fr) 4.75rem;gap:1rem}
   .hero-copy{display:contents}
-  .hero-layout > .portrait{grid-area:1 / 1;padding:.2rem}
-  .hero-copy > h1{grid-area:1 / 2;font-size:clamp(1.75rem,6vw,2.75rem)}
+  .hero-layout > .portrait{grid-area:1 / 2;padding:.2rem}
+  .hero-copy > h1{grid-area:1 / 1;font-size:clamp(1.75rem,6vw,2.75rem)}
   .hero-copy > h1::before{margin-bottom:.55rem}
   .hero-copy > .lead,.hero-copy > .links{grid-column:1 / -1;margin:0}
   .project{padding:1.25rem}
 }
+
+.language-picker{display:flex;justify-content:flex-end;gap:.45rem;margin-bottom:1rem}
+.language-picker[hidden]{display:none}
+.language-picker button{background:var(--surface);font:500 .875rem var(--head);cursor:pointer}
+.language-picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.language-picker button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
 
 <header class="hero">
 <div class="wrap">
+
+  <div class="language-picker" id="language-picker" role="group" aria-label="Page language" hidden>
+    <button class="btn" type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+    <button class="btn" type="button" lang="es" data-language="es" aria-pressed="false">Español</button>
+  </div>
   <div class="hero-layout">
   <div class="hero-copy">
   <h1>Analytics Engineer</h1>
@@ -327,5 +338,130 @@ LEFT JOIN fee_match AS fm
 </div>
 </footer>
 
+<script>
+(() => {
+  const spanish = {
+  "Analytics Engineer": "Ingeniería de analítica",
+  "I’m Ivan, a Senior Business Analyst based in Puerto Rico. I lead end-to-end data and analytics projects across healthcare, sales, and call center operations. I translate business requirements into data architecture, build pipelines and reporting models with Snowflake and Databricks, and deliver Power BI dashboards that help leaders track performance and make decisions.": "Soy Ivan, analista sénior de negocios en Puerto Rico. Lidero proyectos de datos y analítica de principio a fin en los sectores de salud, ventas y operaciones de centros de llamadas. Convierto los requisitos del negocio en arquitecturas de datos, construyo pipelines y modelos de reporting con Snowflake y Databricks, y desarrollo tableros en Power BI para que los líderes puedan medir el desempeño y tomar decisiones.",
+  "Download resume": "Descargar resumé",
+  "Email me": "Escríbeme",
+  "Portrait of Ivan Marin": "Retrato de Ivan Marin",
+  "What I work with": "Herramientas y especialidades",
+  "Data platforms": "Plataformas de datos",
+  "Data engineering": "Ingeniería de datos",
+  "Analytics and BI": "Analítica e inteligencia de negocios",
+  "Power BI, DAX, data modeling, dashboard development, requirements gathering": "Power BI, DAX, modelado de datos, desarrollo de tableros y recopilación de requisitos",
+  "Tools and data sources": "Herramientas y fuentes de datos",
+  "Development tools:": "Herramientas de desarrollo:",
+  "Data sources:": "Fuentes de datos:",
+  "Projects": "Proyectos",
+  "Case study, startup": "Caso de estudio en una startup",
+  "Renewals analytics and auto-pay automation": "Análisis de renovaciones y automatización de pagos",
+  "Used renewal data in PostgreSQL to find why customers weren’t renewing, then worked with engineering on an auto-pay renewal flow that more than doubled retention.": "Analicé datos de renovaciones en PostgreSQL para identificar por qué los clientes no renovaban. Luego trabajé con el equipo de ingeniería en un flujo de pagos automáticos que más que duplicó la retención.",
+  "Flow from renewal data in PostgreSQL, through churn and retention analysis, to the finding of 30% retention, auto-pay renewals built with engineering, and 70% retention adding about $200K per month": "Flujo desde los datos de renovaciones en PostgreSQL hasta el análisis de abandono y retención, el hallazgo de un 30 % de retención, la automatización de pagos y el aumento al 70 %, con unos $200,000 adicionales al mes.",
+  "Problem": "Problema",
+  "Retention on renewals was only 30%. Customers renewed manually through email, and many of those emails got lost, so some customers never had the chance to pay.": "La retención en las renovaciones era de apenas un 30 %. Los clientes renovaban manualmente por correo electrónico y muchos mensajes se perdían, así que algunos clientes nunca tenían la oportunidad de pagar.",
+  "Approach": "Enfoque",
+  "Analyzed the renewal data in PostgreSQL to calculate the churn rate and the revenue renewals brought in. Spotted the retention gap, took it to the COO, and worked with the engineering team to build auto-pay for renewals.": "Analicé los datos de renovaciones en PostgreSQL para calcular la tasa de abandono y los ingresos por renovaciones. Presenté el problema de retención al director de operaciones y trabajé con ingeniería para implementar el pago automático.",
+  "Outcome": "Resultado",
+  "Retention went from 30% to 70%, adding about $200K per month in renewal revenue.": "La retención pasó del 30 % al 70 %, con unos $200,000 adicionales al mes en ingresos por renovaciones.",
+  "Details are generalized to protect confidential data. Code isn’t public.": "Los detalles se han generalizado para proteger datos confidenciales. El código fuente es privado.",
+  "Case study, startup call center": "Caso de estudio del centro de llamadas de una startup",
+  "Call center performance dashboard": "Tablero de desempeño del centro de llamadas",
+  "Built the reporting for a brand-new call center: daily Five9 exports loaded into Snowflake and delivered as Power BI reports for the department manager and the COO.": "Construí los reportes de un centro de llamadas recién creado. Los archivos diarios de Five9 se cargan en Snowflake y alimentan reportes de Power BI para el gerente del departamento y el director de operaciones.",
+  "Pipeline from Five9 export files through Snowflake ingestion, silver and gold views, to Power BI call center reports": "Flujo desde los archivos de Five9 hasta la carga en Snowflake, las vistas Silver y Gold y los reportes del centro de llamadas en Power BI.",
+  "The company was starting a call center and had no way to see how the department or individual agents were performing.": "La empresa estaba creando un centro de llamadas y necesitaba medir el desempeño del departamento y de cada agente.",
+  "Daily Five9 files are extracted and loaded into Snowflake in batch runs. Silver views clean the data and gold views shape it for reporting. A Power BI dataflow sits on top, with one view for the department and one for individual agents.": "Los archivos diarios de Five9 se extraen y cargan por lotes en Snowflake. Las vistas Silver limpian los datos y las vistas Gold los preparan para los reportes. Un flujo de datos de Power BI ofrece una vista del departamento y otra por agente.",
+  "Metrics": "Métricas",
+  "Abandonment rate, call duration, call closure, handle time, and related service KPIs.": "Tasa de abandono, duración de llamadas, cierre de llamadas, tiempo de atención y otros indicadores de servicio.",
+  "The call center manager and COO can now see how the department and each agent are doing, from abandonment rate to handle time. Those numbers go into agent bonuses and the KPIs reviewed at the quarterly all-hands.": "El gerente del centro de llamadas y el director de operaciones pueden consultar el desempeño del departamento y de cada agente, desde la tasa de abandono hasta el tiempo de atención. Las cifras se usan para calcular bonos y revisar indicadores en las reuniones trimestrales de toda la empresa.",
+  "Case study, startup sales team": "Caso de estudio del equipo de ventas de una startup",
+  "Sales performance dashboard": "Tablero de desempeño de ventas",
+  "Gave a new sales department visibility by reusing the call center dataflow and joining Five9 activity to Salesforce lead tickets by agent ID.": "Le di visibilidad al nuevo departamento de ventas al reutilizar el flujo de datos del centro de llamadas y vincular la actividad de Five9 con los registros de leads en Salesforce por ID de agente.",
+  "Pipeline from Five9 call activity and Salesforce lead tickets through a sales reporting model to a Power BI sales dashboard for the Sales Director and COO": "Flujo desde la actividad de llamadas en Five9 y los registros de leads en Salesforce hasta el modelo de ventas y el tablero de Power BI para la dirección de ventas y operaciones.",
+  "The sales department had just been created and leadership had no visibility into agent or team results.": "El departamento de ventas acababa de crearse y la dirección carecía de visibilidad sobre los resultados del equipo y de cada agente.",
+  "Reused the existing Snowflake dataflow from the call center instead of building a second pipeline. Sales activity is identified by agent ID and combined with Salesforce lead tickets in a sales reporting model that feeds Power BI.": "Reutilicé el flujo de datos del centro de llamadas en Snowflake. La actividad de ventas se identifica por ID de agente y se combina con los registros de leads en Salesforce en un modelo que alimenta Power BI.",
+  "Lead conversion, revenue, conversion rate, retention rate, and churn rate, by agent and by department.": "Conversión de leads, ingresos, tasa de conversión, retención y abandono por agente y por departamento.",
+  "The sales department and its agents are now tracked on performance. The results feed agent bonuses, the KPIs presented at quarterly all-hands meetings, and the COO’s view of the department.": "Ahora se mide el desempeño del departamento de ventas y de sus agentes. Los resultados se usan para calcular bonos, presentar indicadores en las reuniones trimestrales y dar seguimiento al departamento desde la dirección de operaciones.",
+  "Case study from my day job": "Caso de estudio de mi trabajo actual",
+  "Multi-vendor data pipeline and savings dashboard": "Pipeline de datos de múltiples proveedores y tablero de ahorros",
+  "Combined the files received from multiple vendors in Snowflake, enriched them from an internal source table, and added savings data to produce one gold table behind a Power BI report.": "Consolidé los archivos de varios proveedores en Snowflake, añadí campos de una tabla interna e incorporé datos de ahorros para generar una tabla Gold que alimenta un reporte de Power BI.",
+  "Pipeline from vendor files through Snowflake, joined with a source table and a savings query from SQL Server, into a gold table and Power BI report": "Flujo de archivos de proveedores en Snowflake, combinados con una tabla interna y una consulta de ahorros de SQL Server para generar una tabla Gold y un reporte de Power BI.",
+  "The data setup I inherited was inefficient, had no documentation, and wasn’t meeting the client’s requirements.": "El proceso de datos que recibí era ineficiente, carecía de documentación y no cumplía con los requisitos del cliente.",
+  "Vendor files are compiled into Snowflake and joined to an internal source table for the extra fields each record needs. A savings query built in SQL Server Management Studio was recreated in Snowflake and joined into the main query. The final gold table connects directly to Power BI.": "Los archivos de los proveedores se consolidan en Snowflake y se combinan con una tabla interna para añadir los campos que requiere cada registro. Reescribí en Snowflake una consulta de ahorros creada en SQL Server Management Studio y la integré a la consulta principal. La tabla Gold se conecta directamente con Power BI.",
+  "The infrastructure was optimized and now meets the client’s requirements, and the load on the workspace dropped.": "La infraestructura optimizada cumple con los requisitos del cliente y redujo la carga del espacio de trabajo.",
+  "Sample query (generalized)": "Consulta de ejemplo con datos generalizados",
+  "Table and column names are placeholders. Codes are matched one at a time with an exact join instead of a substring search.": "Los nombres de tablas y columnas son ilustrativos. Los códigos se comparan uno a uno mediante una unión por coincidencia exacta.",
+  "Case study from my day job, in progress": "Caso de estudio de mi trabajo actual, en progreso",
+  "Consolidating Power BI sources into Snowflake": "Consolidación de fuentes de Power BI en Snowflake",
+  "Moving 240 Power BI dataflows into a unified model in Snowflake, so reports read from one place instead of many.": "Estoy migrando 240 flujos de datos de Power BI a un modelo unificado en Snowflake para que los reportes consulten una sola fuente.",
+  "Before: multiple data sources feed Power BI dataflows and reports. After: multiple sources land in Snowflake as a single source, which feeds Power BI and its reports": "Antes, varias fuentes alimentaban los flujos de datos y reportes de Power BI. Después, Snowflake consolida las fuentes y alimenta Power BI y sus reportes.",
+  "Power BI lineage view showing SharePoint and SQL Server sources feeding many dataflows, semantic models, and reports": "Vista de linaje de Power BI que muestra cómo SharePoint y SQL Server alimentan varios flujos de datos, modelos semánticos y reportes.",
+  "Part of the workspace lineage before the migration: sources, dataflows, semantic models, and reports tangled together. Only a small slice is shown.": "Detalle del linaje antes de la migración, con las conexiones entre fuentes, flujos de datos, modelos semánticos y reportes. La imagen muestra solo una parte del espacio de trabajo.",
+  "The team had 240 Power BI dataflows connected directly to many different sources, and the production workspace was close to its capacity limit.": "El equipo tenía 240 flujos de datos de Power BI conectados directamente a distintas fuentes y el espacio de trabajo de producción estaba cerca de su límite de capacidad.",
+  "Moving the data from those sources into a unified model in Snowflake, which becomes the single source, with Power BI reading from it. That reduces the load on the workspace and makes report changes cleaner to manage.": "Estoy trasladando los datos a un modelo unificado en Snowflake que sirve como fuente para Power BI. Esto reduce la carga del espacio de trabajo y simplifica los cambios a los reportes.",
+  "Still in progress. As each dataflow moves over, workspace capacity improves, the environment gets cleaner, and reports run faster.": "El proyecto sigue en curso. Con cada flujo migrado, se libera capacidad, se simplifica el entorno y los reportes se ejecutan más rápido.",
+  "Based in Puerto Rico.": "En Puerto Rico.",
+  "Get in touch": "Contáctame",
+  "or": "o",
+  "read my resume": "lee mi resumé",
+  "Ivan | Data engineering portfolio": "Ivan | Portafolio de ingeniería de datos",
+  "Senior business analyst building data pipelines in Snowflake, Databricks and Python.": "Analista sénior de negocios que desarrolla pipelines de datos con Snowflake, Databricks y Python."
+};
+  const picker = document.getElementById("language-picker");
+  const buttons = picker.querySelectorAll("[data-language]");
+  const translatedNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest("script, pre, code, #language-picker")) continue;
+    const original = node.nodeValue;
+    const text = original.trim();
+    if (Object.hasOwn(spanish, text)) {
+      translatedNodes.push({node, original, translated: original.replace(text, () => spanish[text])});
+    }
+  }
+
+  const images = Array.from(document.querySelectorAll("img[alt]"), image => ({
+    image, original: image.alt
+  }));
+  const title = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const originalDescription = description.content;
+  const preferenceKey = "portfolio-language";
+
+  function setLanguage(language) {
+    const isSpanish = language === "es";
+    document.documentElement.lang = language;
+    document.title = isSpanish ? spanish[title] : title;
+    description.content = isSpanish ? spanish[originalDescription] : originalDescription;
+    picker.setAttribute("aria-label", isSpanish ? "Idioma de la página" : "Page language");
+
+    for (const {node, original, translated} of translatedNodes) {
+      node.nodeValue = isSpanish ? translated : original;
+    }
+    for (const {image, original} of images) {
+      image.alt = isSpanish ? spanish[original] ?? original : original;
+    }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const language = button.dataset.language;
+      setLanguage(language);
+      try { localStorage.setItem(preferenceKey, language); } catch {}
+    });
+  }
+
+  let language = "en";
+  try { if (localStorage.getItem(preferenceKey) === "es") language = "es"; } catch {}
+  setLanguage(language);
+  picker.hidden = false;
+})();
+</script>
 </body>
 </html>
