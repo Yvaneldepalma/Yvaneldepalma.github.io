@@ -90,8 +90,12 @@ header.hero{
 .project.code{border-left-width:2px}
 .kind{font-size:.82rem;letter-spacing:.045em}
 @media (max-width:44rem){
-  .hero-layout:has(.portrait){grid-template-columns:1fr}
-  .portrait{max-width:22rem;grid-row:1}
+  .hero-layout:has(.portrait){grid-template-columns:4.75rem minmax(0,1fr);gap:1rem}
+  .hero-copy{display:contents}
+  .hero-layout > .portrait{grid-area:1 / 1;padding:.2rem}
+  .hero-copy > h1{grid-area:1 / 2;font-size:clamp(1.75rem,6vw,2.75rem)}
+  .hero-copy > h1::before{margin-bottom:.55rem}
+  .hero-copy > .lead,.hero-copy > .links{grid-column:1 / -1;margin:0}
   .project{padding:1.25rem}
 }
 </style>
